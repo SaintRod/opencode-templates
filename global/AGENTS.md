@@ -47,6 +47,15 @@ If you change an existing file and today is later than `date`, set
 If you change an existing file and today is the same as or earlier than
 `date`, do not add or change `updated`.
 
+Research and plan files use the same statuses:
+
+- `open`: the work is available to start
+- `in-progress`: work has started
+- `resolved`: the work is complete
+- `abandoned`: the work is dropped without a replacement
+- `superseded`: another research file or plan replaces it; link the
+  replacement under `# Purpose`
+
 # Research
 
 Use research before planning when the work is ambiguous, architectural,
@@ -61,9 +70,6 @@ repository already documents this workflow, ask the user first.
 Name the file after its topic, for example
 `research/restructure-little-birdie.md`. Put the date in the front matter
 only, never in the filename.
-
-Add `status: resolved` when a research file has been completed/resolved.
-Set `status: abandoned` when the research is dropped without being resolved.
 
 A new research file must include:
 
@@ -95,8 +101,7 @@ An early task in each plan must mark `status: in-progress` in the research file 
 Once a plan is implemented, agents must mark `status: resolved` in that research file.
 The implementing agent must edit the front matter to update status to `in-progress` when the first task starts; keep it if the plan stops partway.
 Set `status: resolved` when the plan is fully implemented.
-Set `status: superseded` when another plan replaces it, and link the replacing plan's path under `# Purpose`.
-Set `status: abandoned` when the plan is dropped with no replacement, and give the reason under `# Purpose`.
+When a plan is abandoned, give the reason under `# Purpose`.
 When a plan is abandoned and no other open or in-progress plan uses its
 research file, the implementing agent sets that research file to `abandoned`,
 or back to `open` if the research is still valid.
