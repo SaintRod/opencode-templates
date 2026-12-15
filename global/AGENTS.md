@@ -108,11 +108,16 @@ Research files inform plan files. A one-to-one pairing is not necessary.
 Use project-root-relative `plans/` files when implementation needs explicit
 alignment before code changes.
 If `plans/` does not exist, do not create it automatically.
-Ask first, unless the user explicitly asks to create a plan or the repo already documents this workflow.
-If requested work is larger than a small single-file change and no plan exists, ask whether to create a plan before implementing.
-An early task in each plan must mark `status: in-progress` in the research file that informed it, if any; keep it if the plan stops partway.
-Once a plan is implemented, agents must mark `status: resolved` in that research file.
-The implementing agent must edit the front matter to update status to `in-progress` when the first task starts; keep it if the plan stops partway.
+Ask first, unless the user explicitly asks to create a plan or the repo already
+documents this workflow.
+If requested work is larger than a small single-file change and no plan exists,
+ask whether to create a plan before implementing.
+An early task in each plan must mark `status: in-progress` in the research
+file that informed it, if any; keep it if the plan stops partway.
+Once a plan is implemented, agents must mark `status: resolved` in that
+research file.
+The implementing agent must edit the front matter to update status to
+`in-progress` when the first task starts; keep it if the plan stops partway.
 Set `status: resolved` when the plan is fully implemented.
 When a plan is abandoned, give the reason under `# Purpose`.
 When a plan is abandoned and no other open or in-progress plan uses its
