@@ -26,6 +26,17 @@
   user changes
 - before committing, inspect status, diff, and recent commits
 - stage only files relevant to the requested work
+- when implementing a plan in a Git repository, work in a worktree under
+  the original checkout's `.worktrees/` directory
+- if you are already in a worktree under that directory, reuse it
+- when creating a worktree, start from the current branch unless the plan
+  or user specifies another base
+- before creating a worktree, make sure that `.worktrees/` is ignored
+- if `.worktrees/` is not ignored, add `.worktrees/` to the repository's
+  `.gitignore`
+- if a required plan or research file is missing from the worktree, stop
+  and ask how to make it available
+- follow these rules when a skill recommends another worktree location
 
 # Research and plan front matter
 
