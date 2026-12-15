@@ -26,6 +26,21 @@
   user changes
 - before committing, inspect status, diff, and recent commits
 - stage only files relevant to the requested work
+- when implementing a plan in a Git repository, work in a worktree under
+  the original checkout's `.worktrees/` directory
+- if you are already in a worktree under that directory, reuse it
+- if `.worktrees/<plan-name>` or its branch already exists, reuse them
+  instead of creating new ones or choosing other names
+- when creating a worktree, create a new branch named after the plan file
+  (without `.md`) at `.worktrees/<plan-name>`, based on the current branch
+  unless the plan or user specifies another base
+- leave the branch for the user to review or merge
+- before creating a worktree, make sure that `.worktrees/` is ignored
+- if `.worktrees/` is not ignored, add it to `info/exclude` in the shared
+  Git directory (`git rev-parse --git-common-dir`), not to `.gitignore`
+- if a required plan or research file is missing from the worktree, stop
+  and ask how to make it available
+- follow these rules when a skill recommends another worktree location
 
 # Research and plan front matter
 
@@ -95,11 +110,16 @@ Research files inform plan files. A one-to-one pairing is not necessary.
 Use project-root-relative `plans/` files when implementation needs explicit
 alignment before code changes.
 If `plans/` does not exist, do not create it automatically.
-Ask first, unless the user explicitly asks to create a plan or the repo already documents this workflow.
-If requested work is larger than a small single-file change and no plan exists, ask whether to create a plan before implementing.
-An early task in each plan must mark `status: in-progress` in the research file that informed it, if any; keep it if the plan stops partway.
-Once a plan is implemented, agents must mark `status: resolved` in that research file.
-The implementing agent must edit the front matter to update status to `in-progress` when the first task starts; keep it if the plan stops partway.
+Ask first, unless the user explicitly asks to create a plan or the repo already
+documents this workflow.
+If requested work is larger than a small single-file change and no plan exists,
+ask whether to create a plan before implementing.
+An early task in each plan must mark `status: in-progress` in the research
+file that informed it, if any; keep it if the plan stops partway.
+Once a plan is implemented, agents must mark `status: resolved` in that
+research file.
+The implementing agent must edit the front matter to update status to
+`in-progress` when the first task starts; keep it if the plan stops partway.
 Set `status: resolved` when the plan is fully implemented.
 When a plan is abandoned, give the reason under `# Purpose`.
 When a plan is abandoned and no other open or in-progress plan uses its
