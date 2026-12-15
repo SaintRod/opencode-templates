@@ -29,11 +29,13 @@
 - when implementing a plan in a Git repository, work in a worktree under
   the original checkout's `.worktrees/` directory
 - if you are already in a worktree under that directory, reuse it
-- when creating a worktree, start from the current branch unless the plan
-  or user specifies another base
+- when creating a worktree, create a new branch named after the plan file
+  (without `.md`) at `.worktrees/<plan-name>`, based on the current branch
+  unless the plan or user specifies another base
+- leave the branch for the user to review or merge
 - before creating a worktree, make sure that `.worktrees/` is ignored
-- if `.worktrees/` is not ignored, add `.worktrees/` to the repository's
-  `.gitignore`
+- if `.worktrees/` is not ignored, add it to `info/exclude` in the shared
+  Git directory (`git rev-parse --git-common-dir`), not to `.gitignore`
 - if a required plan or research file is missing from the worktree, stop
   and ask how to make it available
 - follow these rules when a skill recommends another worktree location
