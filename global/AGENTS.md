@@ -29,6 +29,8 @@
 - when implementing a plan in a Git repository, work in a worktree under
   the original checkout's `.worktrees/` directory
 - if you are already in a worktree under that directory, reuse it
+- if `.worktrees/<plan-name>` or its branch already exists, reuse them
+  instead of creating new ones or choosing other names
 - when creating a worktree, create a new branch named after the plan file
   (without `.md`) at `.worktrees/<plan-name>`, based on the current branch
   unless the plan or user specifies another base
